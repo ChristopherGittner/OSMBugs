@@ -85,7 +85,7 @@ class ScreensTest {
 
     @Test
     fun `layers are visible and can be switched on the map`() {
-        showMap(MainState(settings, errors = mapOf(Platform.OSM_NOTES to listOf(note(true))), canLoad = true))
+        showMap(MainState(settings, counts = mapOf(Platform.OSM_NOTES to 1), canLoad = true))
 
         compose.onNodeWithText("Notes 1").assertIsSelected()
         compose.onNodeWithText("Osmose").performClick()
@@ -142,6 +142,15 @@ class ScreensTest {
         compose.onNodeWithText("Not an error").performScrollTo().performClick()
 
         assertEquals(listOf("https://www.openstreetmap.org/edit?way=5", "resolve FALSE_POSITIVE"), calls)
+    }
+
+    @Test
+    fun `knows which errors are visible`() {
+        val area = Area(south = 48.9, west = 8.3, north = 49.1, east = 8.5)
+
+        assertTrue(position in area)
+        assertFalse(Position(49.3, 8.4) in area)
+        assertFalse(Position(49.0, 8.6) in area)
     }
 
     @Test

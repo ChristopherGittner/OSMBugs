@@ -232,7 +232,7 @@ fun ErrorMap(
         // The images have to be there before the markers that use them
         errors.map { it.icon }.distinct().forEach { style.addMarkerImage(context, it) }
         style.getSourceAs<GeoJsonSource>(ERRORS)
-            ?.setGeoJson(FeatureCollection.fromFeatures(errors.map { it.toFeature() }))
+            ?.setGeoJson(FeatureCollection.fromFeatures(errors.sortedWith(drawingOrder).map { it.toFeature() }))
     }
 
     LaunchedEffect(state.style, selected) {
@@ -268,6 +268,7 @@ private fun Style.addErrorLayers(context: Context, color: Int, textColor: Int) {
                 PropertyFactory.iconImage(Expression.get(ICON)),
                 PropertyFactory.iconAnchor(Expression.get(ANCHOR)),
                 PropertyFactory.iconSize(1.25f),
+                PropertyFactory.symbolZOrder(Property.SYMBOL_Z_ORDER_SOURCE),
                 PropertyFactory.iconAllowOverlap(true),
                 PropertyFactory.iconIgnorePlacement(true)
             )
@@ -289,6 +290,10 @@ private fun Style.addErrorLayers(context: Context, color: Int, textColor: Int) {
             )
     )
 }
+
+/** Later markers cover earlier ones. Notes come last, because people wrote them and there are far fewer of them. */
+private val drawingOrder =
+    compareByDescending<MapError> { it.platform }.thenByDescending { it.position.latitude }
 
 /** Returns null when a cluster was touched. In that case the map zooms in on it. */
 private fun MapLibreMap.findErrors(context: Context, position: LatLng): List<String>? {

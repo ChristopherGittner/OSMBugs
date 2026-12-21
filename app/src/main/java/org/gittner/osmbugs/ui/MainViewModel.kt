@@ -56,6 +56,8 @@ sealed interface Panel {
 data class MainState(
     val settings: Settings,
     val errors: Map<Platform, List<MapError>> = emptyMap(),
+    /** The number of errors in the visible part of the map. Keepright also returns errors that are far away. */
+    val counts: Map<Platform, Int> = emptyMap(),
     val loading: Set<Platform> = emptySet(),
     val panel: Panel? = null,
     /** A change is being sent */
@@ -91,6 +93,7 @@ class MainViewModel(
         MainState(
             settings = settings,
             errors = errors,
+            counts = errors.mapValues { (_, list) -> list.count { local.area?.contains(it.position) == true } },
             loading = local.loading,
             panel = local.panel?.refresh(errors),
             sending = local.sending,

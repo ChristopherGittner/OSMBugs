@@ -12,6 +12,9 @@ data class Area(val south: Double, val west: Double, val north: Double, val east
 
     /** Size in square degrees */
     val size get() = (north - south) * (east - west)
+
+    operator fun contains(position: Position) =
+        position.latitude in south..north && position.longitude in west..east
 }
 
 enum class Platform {

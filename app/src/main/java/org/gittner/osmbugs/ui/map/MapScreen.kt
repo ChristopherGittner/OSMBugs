@@ -255,7 +255,7 @@ private fun PlatformChips(state: MainState, onEnabled: (Platform, Boolean) -> Un
     ) {
         Platform.entries.forEach { platform ->
             val enabled = platform in state.settings.enabledPlatforms
-            val count = state.errors[platform].orEmpty().size
+            val count = state.counts[platform] ?: 0
             val name = stringResource(platform.title)
 
             ElevatedFilterChip(
