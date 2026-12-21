@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The map looks up the marker icons by name -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@drawable/osm_note_*,@drawable/keepright_zap_*,@drawable/osmose_marker_*,@drawable/fixme_marker" />

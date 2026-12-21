@@ -1,157 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">OsmBugs</string>
-    <string name="pref_clear_tile_cache" translatable="false">pref_clear_tile_cache</string>
-    <string name="pref_cache_size" translatable="false">pref_cache_size</string>
-    <string name="pref_last_version_code" translatable="false">pref_last_version_code</string>
-    <string name="pref_map_style" translatable="false">pref_map_style</string>
-    <string name="pref_keepright_enabled_show_tmp_ign" translatable="false">pref_keepright_enabled_show_tmp_ign</string>
-    <string name="pref_keepright_enabled_show_ign" translatable="false">pref_keepright_enabled_show_ign</string>
-    <string name="pref_keepright_enabled_20" translatable="false">pref_keepright_enabled_20</string>
-    <string name="pref_keepright_enabled_30" translatable="false">pref_keepright_enabled_30</string>
-    <string name="pref_keepright_enabled_40" translatable="false">pref_keepright_enabled_40</string>
-    <string name="pref_keepright_enabled_50" translatable="false">pref_keepright_enabled_50</string>
-    <string name="pref_keepright_enabled_60" translatable="false">pref_keepright_enabled_60</string>
-    <string name="pref_keepright_enabled_70" translatable="false">pref_keepright_enabled_71</string>
-    <string name="pref_keepright_enabled_90" translatable="false">pref_keepright_enabled_90</string>
-    <string name="pref_keepright_enabled_100" translatable="false">pref_keepright_enabled_100</string>
-    <string name="pref_keepright_enabled_110" translatable="false">pref_keepright_enabled_110</string>
-    <string name="pref_keepright_enabled_120" translatable="false">pref_keepright_enabled_120</string>
-    <string name="pref_keepright_enabled_130" translatable="false">pref_keepright_enabled_130</string>
-    <string name="pref_keepright_enabled_150" translatable="false">pref_keepright_enabled_150</string>
-    <string name="pref_keepright_enabled_160" translatable="false">pref_keepright_enabled_160</string>
-    <string name="pref_keepright_enabled_170" translatable="false">pref_keepright_enabled_170</string>
-    <string name="pref_keepright_enabled_180" translatable="false">pref_keepright_enabled_180</string>
-    <string name="pref_keepright_enabled_191" translatable="false">pref_keepright_enabled_191</string>
-    <string name="pref_keepright_enabled_192" translatable="false">pref_keepright_enabled_192</string>
-    <string name="pref_keepright_enabled_193" translatable="false">pref_keepright_enabled_193</string>
-    <string name="pref_keepright_enabled_194" translatable="false">pref_keepright_enabled_194</string>
-    <string name="pref_keepright_enabled_195" translatable="false">pref_keepright_enabled_195</string>
-    <string name="pref_keepright_enabled_196" translatable="false">pref_keepright_enabled_196</string>
-    <string name="pref_keepright_enabled_197" translatable="false">pref_keepright_enabled_197</string>
-    <string name="pref_keepright_enabled_198" translatable="false">pref_keepright_enabled_198</string>
-    <string name="pref_keepright_enabled_201" translatable="false">pref_keepright_enabled_201</string>
-    <string name="pref_keepright_enabled_202" translatable="false">pref_keepright_enabled_202</string>
-    <string name="pref_keepright_enabled_203" translatable="false">pref_keepright_enabled_203</string>
-    <string name="pref_keepright_enabled_204" translatable="false">pref_keepright_enabled_204</string>
-    <string name="pref_keepright_enabled_205" translatable="false">pref_keepright_enabled_205</string>
-    <string name="pref_keepright_enabled_206" translatable="false">pref_keepright_enabled_206</string>
-    <string name="pref_keepright_enabled_207" translatable="false">pref_keepright_enabled_207</string>
-    <string name="pref_keepright_enabled_208" translatable="false">pref_keepright_enabled_208</string>
-    <string name="pref_keepright_enabled_210" translatable="false">pref_keepright_enabled_210</string>
-    <string name="pref_keepright_enabled_220" translatable="false">pref_keepright_enabled_220</string>
-    <string name="pref_keepright_enabled_231" translatable="false">pref_keepright_enabled_231</string>
-    <string name="pref_keepright_enabled_232" translatable="false">pref_keepright_enabled_232</string>
-    <string name="pref_keepright_enabled_270" translatable="false">pref_keepright_enabled_270</string>
-    <string name="pref_keepright_enabled_281" translatable="false">pref_keepright_enabled_281</string>
-    <string name="pref_keepright_enabled_282" translatable="false">pref_keepright_enabled_282</string>
-    <string name="pref_keepright_enabled_283" translatable="false">pref_keepright_enabled_283</string>
-    <string name="pref_keepright_enabled_284" translatable="false">pref_keepright_enabled_284</string>
-    <string name="pref_keepright_enabled_285" translatable="false">pref_keepright_enabled_285</string>
-    <string name="pref_keepright_enabled_291" translatable="false">pref_keepright_enabled_291</string>
-    <string name="pref_keepright_enabled_292" translatable="false">pref_keepright_enabled_292</string>
-    <string name="pref_keepright_enabled_293" translatable="false">pref_keepright_enabled_293</string>
-    <string name="pref_keepright_enabled_294" translatable="false">pref_keepright_enabled_294</string>
-    <string name="pref_keepright_enabled_300" translatable="false">pref_keepright_enabled_300</string>
-    <string name="pref_keepright_enabled_311" translatable="false">pref_keepright_enabled_311</string>
-    <string name="pref_keepright_enabled_312" translatable="false">pref_keepright_enabled_312</string>
-    <string name="pref_keepright_enabled_313" translatable="false">pref_keepright_enabled_313</string>
-    <string name="pref_keepright_enabled_320" translatable="false">pref_keepright_enabled_320</string>
-    <string name="pref_keepright_enabled_350" translatable="false">pref_keepright_enabled_350</string>
-    <string name="pref_keepright_enabled_360" translatable="false">pref_keepright_enabled_360</string>
-    <string name="pref_keepright_enabled_370" translatable="false">pref_keepright_enabled_370</string>
-    <string name="pref_keepright_enabled_380" translatable="false">pref_keepright_enabled_380</string>
-    <string name="pref_keepright_enabled_390" translatable="false">pref_keepright_enabled_390</string>
-    <string name="pref_keepright_enabled_401" translatable="false">pref_keepright_enabled_401</string>
-    <string name="pref_keepright_enabled_402" translatable="false">pref_keepright_enabled_402</string>
-    <string name="pref_keepright_enabled_411" translatable="false">pref_keepright_enabled_411</string>
-    <string name="pref_keepright_enabled_412" translatable="false">pref_keepright_enabled_412</string>
-    <string name="pref_keepright_enabled_413" translatable="false">pref_keepright_enabled_413</string>
-    <string name="pref_keepright_enabled" translatable="false">pref_keepright_enabled</string>
+    <string name="app_name" translatable="false">OsmBugs</string>
+    <string name="notes">Notes</string>
+    <string name="keepright" translatable="false">Keepright</string>
+    <string name="osmose" translatable="false">Osmose</string>
+    <string name="fixme" translatable="false">Fixme</string>
+    <string name="settings">Settings</string>
+    <string name="back">Back</string>
+    <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+    <string name="send">Send</string>
+    <string name="sending">Sending…</string>
+    <string name="view">View</string>
+    <string name="edit">Edit</string>
+    <string name="login">Log in</string>
+    <string name="logout">Log out</string>
+    <string name="all">All</string>
+    <string name="none">None</string>
+    <string name="load_here">Load errors here</string>
+    <string name="loading">Loading…</string>
+    <string name="hint_no_platform">Switch on at least one layer above to see errors.</string>
+    <string name="my_location">My location</string>
+    <string name="location_denied">OsmBugs may not use your location. You can change this in the system settings.</string>
+    <string name="add_note">Add a note</string>
+    <string name="add_note_help">Move the map until the marker is in the right place, then describe the problem.</string>
+    <string name="add_note_text">What is wrong or missing here?</string>
+    <string name="add_note_anonymous">You are not logged in. The note will be anonymous.</string>
+    <string name="note_open">Open note</string>
+    <string name="note_is_closed">Closed note</string>
+    <string name="note_without_text">Note without text</string>
+    <string name="anonymous">Anonymous</string>
+    <string name="action_closed">closed</string>
+    <string name="action_reopened">reopened</string>
+    <string name="note_login_hint">Log in to OpenStreetMap to comment on this note or to close it.</string>
     <string name="comment">Comment</string>
-    <string name="err_failed_to_update_error">Failed to update Error: %s</string>
-    <string name="err_failed_to_download_errors">Failed to download Errors:\n%s</string>
-
-
-    <string name="action_settings">Settings</string>
-    <string name="keepright">Keepright</string>
-    <string name="ok">OK</string>
-    <string name="show_temporary_ignored">Show Temporary Ignored</string>
-    <string name="show_ignored">Show Ignored</string>
-    <string name="bug_limit">Bug Limit</string>
-    <string name="enter_new_limit">Enter new Limit</string>
-    <string name="username">Username</string>
-
-    <string name="mapdust">Mapdust</string>
-    <string name="wrong_turn">Wrong Turn</string>
-    <string name="bad_routing">Bad Routing</string>
-    <string name="oneway_road">Oneway Road</string>
-    <string name="blocked_street">Blocked Street</string>
-    <string name="missing_street">Missing Street</string>
-    <string name="roundabout_issue">Roundabout Issue</string>
-    <string name="missing_speed_info">Missing Speed Info</string>
-    <string name="other">Other</string>
-    <string name="show_open_errors">Show Open Bugs</string>
-    <string name="openstreetmap_notes">OpenStreetMap Notes</string>
-    <string name="osmose">Osmose</string>
-    <string name="done">Done</string>
-    <string name="map_style">Map Style</string>
-    <string name="mapnik">Mapnik</string>
-    <string name="cyclemap">Cycle Map</string>
-    <string name="public_transport">Public Transport</string>
-    <string name="mapquest_osm">Mapquest OSM</string>
-    <string name="mapquest_aerial">Mapquest Satellit</string>
-    <string name="enabled">Enabled</string>
-    <string name="toast_geo_intent_no_app_found">No App found to share the Bug with</string>
-    <string name="road_nl" translatable="false">Road NL</string>
-    <string name="open_sea_map" translatable="false">Open Sea Map</string>
-    <string name="open_topo" translatable="false">Open Topo</string>
-    <string name="clear_tile_cache">Clear Tile cache</string>
-    <string name="tile_cache_cleared">Tile cache cleared</string>
-    <string name="tile_cache_cleared_failed">Failed to clear Tile cache</string>
-    <string name="create_error">Create Error</string>
-    <string name="max_cache_size">Cache size limit</string>
-    <string name="enter_new_cache_size">Enter Cache size limit (MB)\nDefault = 600</string>
-    <string name="pref_openstreetmap_notes_enabled" translatable="false">pref_openstreetmap_notes_enabled</string>
-    <string name="pref_openstreetmap_notes_show_closed" translatable="false">pref_openstreetmap_notes_show_closed</string>
-    <string name="pref_openstreetmap_notes_bug_limit" translatable="false">pref_openstreetmap_notes_bug_limit</string>
-    <string name="pref_mapdust_enabled" translatable="false">pref_mapdust_enabled</string>
-    <string name="pref_mapdust_username" translatable="false">pref_mapdust_username</string>
-    <string name="pref_mapdust_enabled_open" translatable="false">pref_mapdust_enabled_open</string>
-    <string name="pref_mapdust_enabled_closed" translatable="false">pref_mapdust_enabled_closed</string>
-    <string name="pref_mapdust_enabled_ignored" translatable="false">pref_mapdust_enabled_ignored</string>
-    <string name="pref_mapdust_enabled_wrong_turn" translatable="false">pref_mapdust_enabled_wrong_turn</string>
-    <string name="pref_mapdust_enabled_bad_routing" translatable="false">pref_mapdust_enabled_bad_routing</string>
-    <string name="pref_mapdust_enabled_oneway_road" translatable="false">pref_mapdust_enabled_oneway_road</string>
-    <string name="pref_mapdust_enabled_blocked_street" translatable="false">pref_mapdust_enabled_blocked_street</string>
-    <string name="pref_mapdust_enabled_missing_street" translatable="false">pref_mapdust_enabled_missing_street</string>
-    <string name="pref_mapdust_enabled_roundabout_issue" translatable="false">pref_mapdust_enabled_roundabout_issue</string>
-    <string name="pref_mapdust_enabled_missing_speed_info" translatable="false">pref_mapdust_enabled_missing_speed_info</string>
-    <string name="pref_mapdust_enabled_other" translatable="false">pref_mapdust_enabled_other</string>
-    <string name="pref_osmose_enabled" translatable="false">pref_osmose_enabled</string>
-    <string name="pref_osmose_bug_limit" translatable="false">pref_osmose_bug_limit</string>
-    <string name="pref_keepright_enabled_295" translatable="false">pref_keepright_enabled_295</string>
-    <string name="pref_keepright_enabled_296" translatable="false">pref_keepright_enabled_296</string>
-    <string name="pref_keepright_enabled_297" translatable="false">pref_keepright_enabled_297</string>
-    <string name="pref_keepright_enabled_298" translatable="false">pref_keepright_enabled_298</string>
-    <string name="pref_keepright_enabled_types" translatable="false">pref_keepright_enables_types</string>
-    <string name="enabled_error">Enabled Errors</string>
-    <string name="new_comment">New Comment</string>
-    <string name="pref_openstreetmap_notes_note_limit" translatable="false">pref_openstreetmap_notes_note_limit</string>
-    <string name="comment_required">Comment - Required</string>
-    <string name="failed_to_add_error">Failed to add Error: %s</string>
-    <string name="dialog_add_mapdust_error_title">Add Mapdust Error</string>
-    <string name="dialog_add_osm_note_title">Add OSM Note</string>
-    <string name="pref_mapdust_enabled_types" translatable="false">pref_mapdust_enabled_types</string>
-    <string name="show_closed_notes">Show closed Errors</string>
-    <string name="show_ignored_errors">Show Ignored Errors</string>
+    <string name="add_comment">Comment</string>
+    <string name="close_note">Close note</string>
+    <string name="reopen_note">Reopen note</string>
+    <string name="keepright_state_open">Open</string>
+    <string name="keepright_state_ignored">Not an error, ignore</string>
+    <string name="keepright_state_ignored_temporarily">Fixed, ignore until the next check</string>
+    <string name="osmose_fixed">Fixed</string>
+    <string name="osmose_false_positive">Not an error</string>
+    <string name="osmose_resolve_help">This tells Osmose, and thereby everyone, that the issue is dealt with. It does not change the map.</string>
+    <string name="fixme_help">To resolve this, edit the element and remove its fixme tag.</string>
     <string name="node">Node</string>
     <string name="way">Way</string>
     <string name="relation">Relation</string>
-    <string name="pref_osmose_enabled_types" translatable="false">pref_osmose_enabled_types</string>
-    <string name="pref_last_map_center_lat" translatable="false">last_map_center_lat</string>
-    <string name="pref_last_map_center_lon" translatable="false">last_map_center_lon</string>
-    <string name="pref_last_map_zoom" translatable="false">last_map_zoom</string>
-
+    <string name="open_in_app">Open in another app</string>
+    <string name="open_on_website">Open on openstreetmap.org</string>
+    <string name="several_errors">Several errors are in this place</string>
+    <string name="note_added">Note added</string>
+    <string name="comment_added">Comment added</string>
+    <string name="note_closed">Note closed</string>
+    <string name="note_reopened">Note reopened</string>
+    <string name="changes_saved">Changes saved</string>
+    <string name="osmose_resolved">Reported to Osmose</string>
+    <string name="login_succeeded">You are logged in</string>
+    <string name="login_failed">The login failed. Please try again.</string>
+    <string name="error_area_too_large">the visible area is too large. Zoom in and try again.</string>
+    <string name="error_login_required">please log in first.</string>
+    <string name="error_denied">the server refused the request (%s).</string>
+    <string name="error_busy">the server is busy (%s). Try again later.</string>
+    <string name="error_server">the server reported an error (%s).</string>
+    <string name="error_connection">no connection to the server.</string>
+    <string name="error_unexpected">something went wrong.</string>
+    <string name="error_no_app">No app can open this.</string>
+    <string name="settings_hint">Which layers are shown is set with the buttons above the map. Changes here take effect the next time errors are loaded.</string>
+    <string name="map">Map</string>
+    <string name="map_style">Map style</string>
+    <string name="map_style_standard" translatable="false">OpenStreetMap</string>
+    <string name="map_style_topo" translatable="false">OpenTopoMap</string>
+    <string name="map_style_cyclosm" translatable="false">CyclOSM</string>
+    <string name="map_style_humanitarian">Humanitarian</string>
+    <string name="map_style_sea" translatable="false">OpenSeaMap</string>
+    <string name="account">OpenStreetMap account</string>
+    <string name="logged_in">Logged in</string>
+    <string name="logged_out">Not logged in</string>
+    <string name="show_closed_notes">Show notes closed in the last 7 days</string>
+    <string name="limit">Maximum number of errors</string>
+    <string name="error_types">Error types</string>
+    <string name="selected_of">%1$d of %2$d selected</string>
+    <string name="show_ignored">Show ignored errors</string>
+    <string name="show_temporarily_ignored">Show temporarily ignored errors</string>
+    <string name="osmose_level">Importance</string>
+    <string name="storage">Storage</string>
+    <string name="cache_size">Space for map images</string>
+    <string name="megabytes" translatable="false">%d MB</string>
+    <string name="clear_cache">Delete stored map images</string>
+    <string name="cache_cleared">Map images deleted</string>
+    <string name="cache_not_cleared">The map images could not be deleted</string>
+    <string name="about">About</string>
+    <string name="version" translatable="false">Version</string>
 
     <string name="keepright_error_title_30">non-closed areas</string>
     <string name="keepright_error_title_40">dead-ended one-ways</string>
@@ -217,8 +157,6 @@
     <string name="keepright_error_title_300">missing maxspeed</string>
     <string name="keepright_error_title_360">language unknown</string>
     <string name="keepright_error_title_390">missing tracktype</string>
-
-
     <string name="osmose_error_description_0">overlapping building</string>
     <string name="osmose_error_description_1">split building</string>
     <string name="osmose_error_description_1010">duplicated node</string>
@@ -431,33 +369,7 @@
     <string name="osmose_error_description_9018">specific brazil</string>
     <string name="osmose_error_description_9019">specific france</string>
     <string name="osmose_error_description_9100">power transformer</string>
-    <string name="pref_openstreetmap_notes_oauth2" translatable="false">pref_openstreetmap_notes_oauth2</string>
-    <string name="logging_in">Logging in…</string>
-    <string name="pref_openstreetmap_notes_log_in" translatable="false">pref_openstreetmap_notes_log_in</string>
-    <string name="log_in">Login</string>
-    <string name="tile_cache_lifetime_override">Tile cache Lifetime override</string>
-    <string name="pref_tile_cache_ttl_override" translatable="false">pref_tile_cache_ttl_override</string>
-    <string name="pref_tile_cache_ttl_override_dialog_message">Lifetime for each Tile in seconds. 0 = Default Lifetime</string>
-    <string name="map">Map</string>
-    <string name="storage">Storage</string>
     <string name="osmose_error_level_1">High</string>
     <string name="osmose_error_level_2">Normal or Higher</string>
     <string name="osmose_error_level_3">All</string>
-    <string name="pref_osmose_error_level" translatable="false">pref_osmose_error_level</string>
-    <string name="level">Level</string>
-    <string name="menu_item_feedback_title">Feedback</string>
-    <string name="datetime_format">MM/dd/yyyy kk:mm a</string>
-    <string name="login_failed_no_token">Login Failed: No Token received</string>
-    <string name="login_failed_no_verifier">Login Failed: No verifier received</string>
-    <string name="login_failed_msg">Login failed: %s</string>
-    <string name="login_succeed">Login successfull</string>
-    <string name="dialog_osmnotes_login_required_title">Login required</string>
-    <string name="dialog_osmnotes_login_required_message">Please login to OpenStreetmap in order to continue</string>
-    <string name="dialog_osmnotes_login_required_positive">Login</string>
-    <string name="dialog_permissions_required_title">Permission required</string>
-    <string name="dialog_permissions_required_message">The GPS Permission is required to display your Position on the Map. You can enable the Permission later in the App Settings</string>
-    <string name="dialog_permissions_required_positive">Allow</string>
-    <string name="pref_tutorial_bug_state_done">pref_tutorial_bug_state_done</string>
-    <string name="invalid_value">Invalid Value</string>
-
 </resources>

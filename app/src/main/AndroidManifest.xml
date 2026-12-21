@@ -13,9 +13,7 @@
         android:roundIcon="@drawable/ic_launcher"
         android:supportsRtl="true"
         android:theme="@style/AppTheme"
-        android:name=".App"
-        android:networkSecurityConfig="@xml/network_security_config"
-        tools:targetApi="n">
+        android:name=".App">
         <activity android:name=".ui.MainActivity" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
