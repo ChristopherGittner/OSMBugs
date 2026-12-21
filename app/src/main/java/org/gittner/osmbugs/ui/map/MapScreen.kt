@@ -261,10 +261,23 @@ private fun PlatformChips(state: MainState, onEnabled: (Platform, Boolean) -> Un
             ElevatedFilterChip(
                 selected = enabled,
                 onClick = { onEnabled(platform, !enabled) },
-                label = { Text(if (enabled && count > 0) "$name $count" else name) },
+                label = {
+                    // "0" tells that the search has worked and found nothing
+                    Text(if (enabled && (count > 0 || platform in state.upToDate)) "$name $count" else name)
+                },
                 leadingIcon = when {
                     platform in state.loading -> {
                         { CircularProgressIndicator(Modifier.size(FilterChipDefaults.IconSize), strokeWidth = 2.dp) }
+                    }
+                    enabled && platform in state.failed -> {
+                        {
+                            Icon(
+                                painterResource(R.drawable.ic_warning),
+                                stringResource(R.string.loading_failed),
+                                Modifier.size(FilterChipDefaults.IconSize),
+                                tint = MaterialTheme.colorScheme.error
+                            )
+                        }
                     }
                     enabled -> {
                         {

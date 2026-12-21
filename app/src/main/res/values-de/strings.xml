@@ -13,6 +13,7 @@
     <string name="logout">Abmelden</string>
     <string name="all">Alle</string>
     <string name="none">Keine</string>
+    <string name="loading_failed">Laden fehlgeschlagen</string>
     <string name="load_here">Fehler hier laden</string>
     <string name="loading">Wird geladen…</string>
     <string name="hint_no_platform">Schalte oben mindestens eine Ebene ein, um Fehler zu sehen.</string>

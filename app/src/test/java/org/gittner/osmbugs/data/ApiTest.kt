@@ -220,7 +220,10 @@ class ApiTest {
 
         val errors = FixmeApi(client, server.url("/")).download(area, 500)
 
-        assertTrue(server.takeRequest().body!!.utf8().contains("49.000000%2C8.400000%2C49.100000%2C8.500000"))
+        val request = server.takeRequest().body!!.utf8()
+        assertTrue(request.contains("49.000000%2C8.400000%2C49.100000%2C8.500000"))
+        // "out tags" would leave out the positions of nodes
+        assertTrue(request.endsWith("out+center+500%3B"))
         assertEquals(listOf("position", "continue"), errors.map { it.text })
         assertEquals(listOf("Bakery", null), errors.map { it.name })
         assertEquals(Position(49.02, 8.41), errors[1].position)
@@ -230,6 +233,14 @@ class ApiTest {
     fun `reports Overpass timeouts`() {
         assertThrows(HttpException::class.java) {
             FixmeApi.parse("""{"elements":[],"remark":"runtime error: Query timed out"}""")
+        }
+    }
+
+    @Test
+    fun `does not hide elements without a position`() {
+        assertEquals(0, FixmeApi.parse("""{"elements":[]}""").size)
+        assertThrows(IllegalStateException::class.java) {
+            FixmeApi.parse("""{"elements":[{"type":"node","id":1,"tags":{"fixme":"position"}}]}""")
         }
     }
 

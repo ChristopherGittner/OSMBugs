@@ -59,6 +59,10 @@ data class MainState(
     /** The number of errors in the visible part of the map. Keepright also returns errors that are far away. */
     val counts: Map<Platform, Int> = emptyMap(),
     val loading: Set<Platform> = emptySet(),
+    /** Platforms whose last download failed */
+    val failed: Set<Platform> = emptySet(),
+    /** Platforms whose errors are up to date in the visible part of the map, so that no errors means there are none */
+    val upToDate: Set<Platform> = emptySet(),
     val panel: Panel? = null,
     /** A change is being sent */
     val sending: Boolean = false,
@@ -76,6 +80,8 @@ class MainViewModel(
 ) : ViewModel() {
     private data class Local(
         val loading: Set<Platform> = emptySet(),
+        val failed: Set<Platform> = emptySet(),
+        val loadedAreas: Map<Platform, Area> = emptyMap(),
         val panel: Panel? = null,
         val sending: Boolean = false,
         val area: Area? = null,
@@ -95,6 +101,8 @@ class MainViewModel(
             errors = errors,
             counts = errors.mapValues { (_, list) -> list.count { local.area?.contains(it.position) == true } },
             loading = local.loading,
+            failed = local.failed,
+            upToDate = local.loadedAreas.filterValues { local.area != null && !local.area.isNew(it) }.keys,
             panel = local.panel?.refresh(errors),
             sending = local.sending,
             canLoad = settings.enabledPlatforms.isNotEmpty() && local.area.isNew(local.loadedArea),
@@ -111,7 +119,7 @@ class MainViewModel(
                 .map { it.copy(mapStyle = MapStyle.STANDARD, enabledPlatforms = emptySet(), cacheSizeMb = 0) }
                 .distinctUntilChanged()
                 .drop(1)
-                .collect { local.update { it.copy(loadedArea = null) } }
+                .collect { local.update { it.copy(loadedArea = null, loadedAreas = emptyMap()) } }
         }
     }
 
@@ -147,15 +155,22 @@ class MainViewModel(
         loadJobs[platform]?.cancel()
         loadJobs[platform] = viewModelScope.launch {
             val job = coroutineContext[Job]
-            local.update { it.copy(loading = it.loading + platform) }
+            local.update {
+                it.copy(
+                    loading = it.loading + platform,
+                    failed = it.failed - platform,
+                    loadedAreas = it.loadedAreas - platform
+                )
+            }
             try {
                 repository.reload(platform, area)
+                local.update { it.copy(loadedAreas = it.loadedAreas + (platform to area)) }
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
                 Timber.w(e, "Loading %s failed", platform)
+                local.update { it.copy(loadedArea = null, failed = it.failed + platform) }
                 messageChannel.send(e.toMessage(platform))
-                local.update { it.copy(loadedArea = null) }
             } finally {
                 // A newer job for the same platform is still loading
                 if (loadJobs[platform] == job) local.update { it.copy(loading = it.loading - platform) }

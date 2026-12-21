@@ -9,6 +9,7 @@ New
 - New layer for elements with a fixme tag. See GitHub issue #44
 - Osmose issues can be marked as fixed or as false positive. See GitHub issue #24
 - Errors that are close to each other are grouped. If several are in the same place, a list lets you choose one
+- The button of a layer shows 0 if nothing was found and a warning sign if loading has failed
 - Elements can be opened in the web editor
 - A long press on the map adds a note at that place
 - The location permission is only requested when you use the location button

@@ -33,7 +33,8 @@ class FixmeApi(
             val bbox = String.format(
                 Locale.ROOT, "%.6f,%.6f,%.6f,%.6f", area.south, area.west, area.north, area.east
             )
-            return "[out:json][timeout:25][bbox:$bbox];(nwr[fixme];nwr[FIXME];);out tags center $limit;"
+            // Not "out tags", because that leaves out the positions of nodes
+            return "[out:json][timeout:25][bbox:$bbox];(nwr[fixme];nwr[FIXME];);out center $limit;"
         }
 
         fun parse(data: String): List<FixmeError> {
@@ -44,7 +45,10 @@ class FixmeApi(
             val remark = json.optString("remark")
             if (elements.length() == 0 && remark.isNotEmpty()) throw HttpException(200, remark)
 
-            return (0 until elements.length()).mapNotNull { parseElement(elements.getJSONObject(it)) }
+            val errors = (0 until elements.length()).mapNotNull { parseElement(elements.getJSONObject(it)) }
+            // An empty map would look as if there was nothing to fix
+            check(errors.isNotEmpty() || elements.length() == 0) { "None of the elements could be read" }
+            return errors
         }
 
         private fun parseElement(element: JSONObject): FixmeError? {

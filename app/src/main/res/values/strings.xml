@@ -17,6 +17,7 @@
     <string name="logout">Log out</string>
     <string name="all">All</string>
     <string name="none">None</string>
+    <string name="loading_failed">Loading failed</string>
     <string name="load_here">Load errors here</string>
     <string name="loading">Loading…</string>
     <string name="hint_no_platform">Switch on at least one layer above to see errors.</string>

@@ -103,6 +103,21 @@ class ScreensTest {
     }
 
     @Test
+    fun `tells whether nothing was found or loading failed`() {
+        showMap(
+            MainState(
+                settings.copy(enabledPlatforms = setOf(Platform.OSMOSE, Platform.FIXME)),
+                failed = setOf(Platform.OSMOSE),
+                upToDate = setOf(Platform.FIXME)
+            )
+        )
+
+        compose.onNodeWithText("Fixme 0").assertExists()
+        compose.onNodeWithText("Osmose").assertExists()
+        compose.onNodeWithContentDescription("Loading failed", useUnmergedTree = true).assertExists()
+    }
+
+    @Test
     fun `a note needs a text`() {
         showMap(MainState(settings, panel = Panel.AddNote))
 
