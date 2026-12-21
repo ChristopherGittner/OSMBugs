@@ -1,8 +1,8 @@
-OSMBugs will show you Bugs on the various Bug reporting Platforms.
+OsmBugs shows you errors in OpenStreetMap on a map, so that you can check and fix them on site.
 
-Currently Supported:
+Supported platforms:
 
-* Openstreetmap Notes
-* Osmose (Read Only)
-* Mapdust
-* Keepright
+* OpenStreetMap notes: read, add, comment, close and reopen
+* Osmose: read, mark as fixed or as false positive
+* Keepright: read, comment and ignore
+* Elements with a fixme tag

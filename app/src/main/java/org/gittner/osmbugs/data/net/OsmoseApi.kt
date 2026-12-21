@@ -14,6 +14,7 @@ import timber.log.Timber
 import java.time.Instant
 import java.time.OffsetDateTime
 import java.time.format.DateTimeFormatterBuilder
+import java.time.temporal.ChronoField
 import java.util.Locale
 
 /** https://wiki.openstreetmap.org/wiki/Osmose/api/0.3 */
@@ -65,7 +66,7 @@ class OsmoseApi(
     companion object {
         private val dateFormat = DateTimeFormatterBuilder()
             .appendPattern("yyyy-MM-dd['T'][' ']HH:mm:ss")
-            .optionalStart().appendFraction(java.time.temporal.ChronoField.NANO_OF_SECOND, 0, 9, true).optionalEnd()
+            .optionalStart().appendFraction(ChronoField.NANO_OF_SECOND, 0, 9, true).optionalEnd()
             .appendPattern("[XXX][XX][X]")
             .toFormatter(Locale.ROOT)
 
@@ -78,15 +79,23 @@ class OsmoseApi(
             }
         }
 
-        private fun parseIssue(issue: JSONObject) = OsmoseError(
-            id = issue.getString("id"),
-            position = Position(issue.getDouble("lat"), issue.getDouble("lon")),
-            item = issue.getInt("item"),
-            title = issue.text("title"),
-            subtitle = issue.text("subtitle"),
-            elements = issue.elements(),
-            date = runCatching { OffsetDateTime.parse(issue.optString("update"), dateFormat).toInstant() }.getOrNull()
-        )
+        private fun parseIssue(issue: JSONObject): OsmoseError {
+            val title = issue.text("title")
+            val subtitle = issue.text("subtitle")
+            // Some titles are templates such as "{{0.key}} should be a number". The subtitle is the finished text.
+            val isTemplate = "{{" in title && subtitle.isNotBlank()
+
+            return OsmoseError(
+                id = issue.getString("id"),
+                position = Position(issue.getDouble("lat"), issue.getDouble("lon")),
+                item = issue.getInt("item"),
+                title = if (isTemplate) subtitle else title,
+                subtitle = if (isTemplate) "" else subtitle,
+                elements = issue.elements(),
+                date = runCatching { OffsetDateTime.parse(issue.optString("update"), dateFormat).toInstant() }
+                    .getOrNull()
+            )
+        }
 
         /** Texts are either plain or an object with one entry per language, of which only one was requested */
         private fun JSONObject.text(name: String): String {

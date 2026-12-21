@@ -5,7 +5,7 @@ import org.gittner.osmbugs.R
 
 /**
  * The available background maps
- * @param id Stored in the settings. Do not change or reuse. 2, 4 and 5 belonged to maps that have been removed.
+ * @param id Stored in the settings. Do not change or reuse. 2 to 5 belonged to maps that have been removed.
  * @param overlay Drawn on top of the standard map, for sources that only consist of an additional layer
  */
 enum class MapStyle(

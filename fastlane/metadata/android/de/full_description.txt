@@ -1,8 +1,8 @@
-OSMBugs zeigt Fehler auf verschiedenen Fehlerberichts-Plattformen für Openstreetmap.
+OsmBugs zeigt dir Fehler in OpenStreetMap auf einer Karte, damit du sie vor Ort prüfen und beheben kannst.
 
-Unterstütze Plattformen
+Unterstützte Plattformen:
 
-* Openstreetmap Notes
-* Osmose (Nur Anzeige)
-* Mapdust
-* Keepright
+* OpenStreetMap-Hinweise: lesen, hinzufügen, kommentieren, schließen und wieder öffnen
+* Osmose: lesen, als behoben oder als Fehlalarm markieren
+* Keepright: lesen, kommentieren und ignorieren
+* Elemente mit einem fixme-Tag

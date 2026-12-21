@@ -135,7 +135,8 @@ class ApiTest {
                "title":{"auto":"Building intersection"},"level":3,"update":"2026-12-20 21:21:20+00:00",
                "osm_ids":{"nodes":[1],"ways":[2,3]}},
               {"id":"without a position"},
-              {"lat":49.02,"lon":8.41,"id":"b","item":"99999","subtitle":{"auto":"detail"},"title":{"auto":"New"},
+              {"lat":49.02,"lon":8.41,"id":"b","item":"99999","subtitle":{"auto":"levels should be a number"},
+               "title":{"auto":"{{0.key}} should be a number"},
                "level":1,"update":"2026-12-20 21:21:20.123456+00:00","osm_ids":{}}
             ]}"""
         )
@@ -159,7 +160,8 @@ class ApiTest {
         )
         // Items that are newer than the app are still shown
         assertNull(issues[1].type)
-        assertEquals("detail", issues[1].subtitle)
+        assertEquals("levels should be a number", issues[1].title)
+        assertEquals("", issues[1].subtitle)
         assertEquals("2026-12-20T21:21:20.123456Z", issues[1].date.toString())
     }
 

@@ -9,7 +9,9 @@ Currently supported Platforms are:
 
 - Keepright
 
-- Osmose ( Read-Only )
+- Osmose
+
+- OpenStreetMap elements with a fixme tag
 
 [<img src="https://f-droid.org/badge/get-it-on.png"
      alt="Get it on F-Droid"
@@ -18,15 +20,12 @@ Currently supported Platforms are:
      alt="Get it on Google Play"
      height="80">](https://play.google.com/store/apps/details?id=org.gittner.osmbugs)
 
-Build Status
-============
-__master__
+Build
+=====
+The app is built with the Android SDK and JDK 17 or above:
 
-[![Build Status](https://travis-ci.org/ChristopherGittner/OSMBugs.svg?branch=master)](https://travis-ci.com/ChristopherGittner/OSMBugs.svg?branch=master)
-
-__dev__
-
-[![Build Status](https://travis-ci.org/ChristopherGittner/OSMBugs.svg?branch=dev)](https://travis-ci.com/ChristopherGittner/OSMBugs.svg?branch=dev)
+    ./gradlew assembleDebug        # APK in app/build/outputs/apk/debug
+    ./gradlew testDebugUnitTest    # Tests
 
 License
 =======
@@ -37,18 +36,20 @@ Acknowledgements
 ================
 This Project uses Software / Code / Images from:
 
-Androidannotations ( https://github.com/androidannotations/androidannotations )
+AppAuth ( https://github.com/openid/AppAuth-Android )
 
-EventBus ( https://github.com/greenrobot/EventBus )
+Keepright ( https://keepright.at )
 
-Keepright ( http://keepright.at )
+Koin ( https://insert-koin.io )
 
-Osmdroid ( https://github.com/osmdroid/osmdroid )
+MapLibre Native ( https://github.com/maplibre/maplibre-native )
 
-Openstreetmap ( https://www.openstreetmap.org )
+OkHttp ( https://github.com/square/okhttp )
 
-Osmose ( http://osmose.openstreetmap.fr )
+OpenStreetMap ( https://www.openstreetmap.org )
 
-Permiso ( https://github.com/greysonp/permiso )
+Osmose ( https://osmose.openstreetmap.fr )
+
+Overpass API ( https://overpass-api.de )
 
 Timber ( https://github.com/JakeWharton/timber )

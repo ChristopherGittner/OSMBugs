@@ -7,6 +7,7 @@ import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.PointF
 import android.graphics.RectF
+import androidx.annotation.DrawableRes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -68,6 +69,13 @@ private const val ICON = "icon"
 private const val ANCHOR = "anchor"
 
 private const val CLUSTER_IMAGE = "cluster-"
+
+/**
+ * The labels of the clusters by the number of errors from which on they are used. The labels are images, because the
+ * map would have to download a font to write them itself. Therefore there cannot be one for every number.
+ */
+private val clusterLabels: Map<Int, String> =
+    (2..9).associateWith { "$it" } + listOf(10, 20, 50, 100, 200, 500).associateWith { "$it+" }
 
 /** Lets the screen control the map */
 @Stable
@@ -152,16 +160,6 @@ fun ErrorMap(
             .rotateGesturesEnabled(false)
         MapView(context, options).also { view ->
             view.onCreate(null)
-            view.addOnStyleImageMissingListener { name ->
-                view.getMapAsync { map ->
-                    val image = if (name.startsWith(CLUSTER_IMAGE)) {
-                        clusterImage(context, name.removePrefix(CLUSTER_IMAGE), clusterColor, clusterTextColor)
-                    } else {
-                        markerImage(context, name)
-                    }
-                    if (image != null) map.style?.addImage(name, image)
-                }
-            }
             view.getMapAsync { map ->
                 state.map = map
 
@@ -223,15 +221,18 @@ fun ErrorMap(
         mapView.getMapAsync { map ->
             map.setMaxZoomPreference(mapStyle.maxZoom + 2.0)
             map.setStyle(Style.Builder().fromJson(mapStyle.toStyleJson())) { style ->
-                style.addErrorLayers(clusterColor)
+                style.addErrorLayers(context, clusterColor, clusterTextColor)
                 state.style = style
             }
         }
     }
 
     LaunchedEffect(state.style, errors) {
-        val features = errors.map { it.toFeature(context) }
-        state.style?.getSourceAs<GeoJsonSource>(ERRORS)?.setGeoJson(FeatureCollection.fromFeatures(features))
+        val style = state.style ?: return@LaunchedEffect
+        // The images have to be there before the markers that use them
+        errors.map { it.icon }.distinct().forEach { style.addMarkerImage(context, it) }
+        style.getSourceAs<GeoJsonSource>(ERRORS)
+            ?.setGeoJson(FeatureCollection.fromFeatures(errors.map { it.toFeature() }))
     }
 
     LaunchedEffect(state.style, selected) {
@@ -242,7 +243,9 @@ fun ErrorMap(
     AndroidView(factory = { mapView }, modifier = modifier)
 }
 
-private fun Style.addErrorLayers(color: Int) {
+private fun Style.addErrorLayers(context: Context, color: Int, textColor: Int) {
+    clusterLabels.values.forEach { addImage(CLUSTER_IMAGE + it, clusterImage(context, it, color, textColor)) }
+
     val none = FeatureCollection.fromFeatures(emptyList<Feature>())
     addSource(GeoJsonSource(SELECTION, none))
     addSource(
@@ -274,9 +277,11 @@ private fun Style.addErrorLayers(color: Int) {
             .withFilter(Expression.has("point_count"))
             .withProperties(
                 PropertyFactory.iconImage(
-                    Expression.concat(
-                        Expression.literal(CLUSTER_IMAGE),
-                        Expression.toString(Expression.get("point_count"))
+                    Expression.step(
+                        Expression.get("point_count"),
+                        Expression.literal(CLUSTER_IMAGE + clusterLabels.values.first()),
+                        *clusterLabels.map { (count, label) -> Expression.stop(count, CLUSTER_IMAGE + label) }
+                            .toTypedArray()
                     )
                 ),
                 PropertyFactory.iconAllowOverlap(true),
@@ -322,10 +327,10 @@ private fun MapLibreMap.findErrors(context: Context, position: LatLng): List<Str
 
 private class Hit(val feature: Feature, val point: Point, val screen: PointF, val distance: Float)
 
-private fun MapError.toFeature(context: Context): Feature =
+private fun MapError.toFeature(): Feature =
     Feature.fromGeometry(position.toPoint()).apply {
         addStringProperty(KEY, key)
-        addStringProperty(ICON, context.resources.getResourceEntryName(icon))
+        addStringProperty(ICON, imageName(icon))
         // The tip of the Keepright icon is in the corner
         addStringProperty(
             ANCHOR,
@@ -337,19 +342,18 @@ private fun Position.toPoint(): Point = Point.fromLngLat(longitude, latitude)
 
 private fun Position.toLatLng() = LatLng(latitude, longitude)
 
-@SuppressLint("DiscouragedApi") // The map only knows names
-private fun markerImage(context: Context, name: String): Bitmap? {
-    val id = context.resources.getIdentifier(name, "drawable", context.packageName)
-    if (id == 0) return null
-    return ContextCompat.getDrawable(context, id)?.toBitmap()?.also {
-        it.density = context.resources.displayMetrics.densityDpi
-    }
+private fun Style.addMarkerImage(context: Context, @DrawableRes icon: Int) {
+    val bitmap = ContextCompat.getDrawable(context, icon)?.toBitmap() ?: return
+    bitmap.density = context.resources.displayMetrics.densityDpi
+    addImage(imageName(icon), bitmap)
 }
 
+private fun imageName(@DrawableRes icon: Int) = "marker-$icon"
+
 /** A circle with the number of errors that are too close to each other to be shown separately */
-private fun clusterImage(context: Context, count: String, color: Int, textColor: Int): Bitmap {
+private fun clusterImage(context: Context, label: String, color: Int, textColor: Int): Bitmap {
     val metrics = context.resources.displayMetrics
-    val size = ((if (count.length > 2) 44 else 36) * metrics.density).toInt()
+    val size = ((if (label.length > 2) 44 else 36) * metrics.density).toInt()
     val bitmap = createBitmap(size, size).also { it.density = metrics.densityDpi }
     val canvas = Canvas(bitmap)
     val paint = Paint(Paint.ANTI_ALIAS_FLAG)
@@ -364,7 +368,7 @@ private fun clusterImage(context: Context, count: String, color: Int, textColor:
     paint.textSize = 14 * metrics.density
     paint.textAlign = Paint.Align.CENTER
     paint.isFakeBoldText = true
-    canvas.drawText(count, center, center - (paint.ascent() + paint.descent()) / 2, paint)
+    canvas.drawText(label, center, center - (paint.ascent() + paint.descent()) / 2, paint)
 
     return bitmap
 }
