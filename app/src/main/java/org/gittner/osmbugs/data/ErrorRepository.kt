@@ -75,7 +75,11 @@ class ErrorRepository(
                 )
             )
 
-            Platform.FIXME -> database.fixme().replaceAll(fixmeApi.download(area, FIXME_LIMIT))
+            Platform.FIXME -> {
+                database.fixme().replaceAll(fixmeApi.downloadNodesAndWays(area, FIXME_LIMIT))
+                // Added later, so that the others are visible as early as possible
+                database.fixme().insert(fixmeApi.downloadRelations(area, FIXME_LIMIT))
+            }
         }
     }
 

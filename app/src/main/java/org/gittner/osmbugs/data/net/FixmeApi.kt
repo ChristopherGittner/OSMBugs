@@ -17,24 +17,49 @@ class FixmeApi(
     private val client: OkHttpClient,
     private val url: HttpUrl = "https://overpass-api.de/api/interpreter".toHttpUrl()
 ) {
-    suspend fun download(area: Area, limit: Int): List<FixmeError> {
+    /** At most [limit] nodes and [limit] ways */
+    suspend fun downloadNodesAndWays(area: Area, limit: Int): List<FixmeError> {
+        // "out tags" is shorter, but leaves out the positions of nodes
+        val answer = search(
+            area,
+            "(node[fixme];node[FIXME];);out $limit;(way[fixme];way[FIXME];);out tags center $limit;"
+        )
+        val errors = parse(answer)
+        // An empty map would look as if there was nothing to fix
+        check(errors.isNotEmpty() || JSONObject(answer).getJSONArray("elements").length() == 0) {
+            "None of the elements could be read"
+        }
+        return errors
+    }
+
+    /**
+     * Relations are rare, but can span whole countries, and the server has to read all of their members to find the
+     * center. That is why they are not part of the other search, which would have to wait for them.
+     */
+    suspend fun downloadRelations(area: Area, limit: Int): List<FixmeError> =
+        // Some relations have no center, because they only consist of other relations. They are left out.
+        parse(search(area, "(rel[fixme];rel[FIXME];);out tags center $limit;"))
+
+    private suspend fun search(area: Area, statements: String): String {
         if (area.size > MAX_AREA) throw AreaTooLargeException()
 
-        val body = FormBody.Builder().add("data", query(area, limit)).build()
+        val body = FormBody.Builder().add("data", settings(area) + statements).build()
 
-        return parse(client.fetch(Request.Builder().url(url).post(body).build()))
+        return client.fetch(Request.Builder().url(url).post(body).build())
     }
 
     companion object {
         /** About 50 x 80 km. Overpass is a shared service, so larger searches are not sent at all. */
         private const val MAX_AREA = 0.5
 
-        internal fun query(area: Area, limit: Int): String {
+        /** The server starts a search sooner if it asks for less memory than the default of 512 MiB */
+        private const val MAX_MEMORY = 128 * 1024 * 1024
+
+        private fun settings(area: Area): String {
             val bbox = String.format(
                 Locale.ROOT, "%.6f,%.6f,%.6f,%.6f", area.south, area.west, area.north, area.east
             )
-            // Not "out tags", because that leaves out the positions of nodes
-            return "[out:json][timeout:25][bbox:$bbox];(nwr[fixme];nwr[FIXME];);out center $limit;"
+            return "[out:json][timeout:25][maxsize:$MAX_MEMORY][bbox:$bbox];"
         }
 
         fun parse(data: String): List<FixmeError> {
@@ -45,10 +70,7 @@ class FixmeApi(
             val remark = json.optString("remark")
             if (elements.length() == 0 && remark.isNotEmpty()) throw HttpException(200, remark)
 
-            val errors = (0 until elements.length()).mapNotNull { parseElement(elements.getJSONObject(it)) }
-            // An empty map would look as if there was nothing to fix
-            check(errors.isNotEmpty() || elements.length() == 0) { "None of the elements could be read" }
-            return errors
+            return (0 until elements.length()).mapNotNull { parseElement(elements.getJSONObject(it)) }
         }
 
         private fun parseElement(element: JSONObject): FixmeError? {

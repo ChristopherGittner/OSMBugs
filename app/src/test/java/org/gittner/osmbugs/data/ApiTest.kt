@@ -120,7 +120,7 @@ class ApiTest {
         val large = Area(south = 40.0, west = 0.0, north = 50.0, east = 10.0)
 
         val notes = runCatching { OsmNotesApi(client, server.url("/")).download(large, false, 10) }
-        val fixmes = runCatching { FixmeApi(client, server.url("/")).download(large, 10) }
+        val fixmes = runCatching { FixmeApi(client, server.url("/")).downloadNodesAndWays(large, 10) }
 
         assertTrue(notes.exceptionOrNull() is AreaTooLargeException)
         assertTrue(fixmes.exceptionOrNull() is AreaTooLargeException)
@@ -218,12 +218,13 @@ class ApiTest {
             ]}"""
         )
 
-        val errors = FixmeApi(client, server.url("/")).download(area, 500)
+        val errors = FixmeApi(client, server.url("/")).downloadNodesAndWays(area, 500)
 
         val request = server.takeRequest().body!!.utf8()
         assertTrue(request.contains("49.000000%2C8.400000%2C49.100000%2C8.500000"))
         // "out tags" would leave out the positions of nodes
-        assertTrue(request.endsWith("out+center+500%3B"))
+        assertTrue(request.contains("node%5BFIXME%5D%3B%29%3Bout+500%3B"))
+        assertFalse(request.contains("rel%5B"))
         assertEquals(listOf("position", "continue"), errors.map { it.text })
         assertEquals(listOf("Bakery", null), errors.map { it.name })
         assertEquals(Position(49.02, 8.41), errors[1].position)
@@ -237,11 +238,29 @@ class ApiTest {
     }
 
     @Test
-    fun `does not hide elements without a position`() {
-        assertEquals(0, FixmeApi.parse("""{"elements":[]}""").size)
-        assertThrows(IllegalStateException::class.java) {
-            FixmeApi.parse("""{"elements":[{"type":"node","id":1,"tags":{"fixme":"position"}}]}""")
-        }
+    fun `does not hide elements without a position`() = runTest {
+        val api = FixmeApi(client, server.url("/"))
+        val withoutPosition = """{"elements":[{"type":"node","id":1,"tags":{"fixme":"position"}}]}"""
+
+        answer("""{"elements":[]}""")
+        assertEquals(0, api.downloadNodesAndWays(area, 500).size)
+
+        answer(withoutPosition)
+        assertTrue(runCatching { api.downloadNodesAndWays(area, 500) }.exceptionOrNull() is IllegalStateException)
+    }
+
+    @Test
+    fun `reads relations with a fixme`() = runTest {
+        answer(
+            """{"elements":[
+              {"type":"relation","id":3,"center":{"lat":49.02,"lon":8.41},"tags":{"fixme":"incomplete"}},
+              {"type":"relation","id":4,"tags":{"fixme":"only consists of relations"}}
+            ]}"""
+        )
+
+        val errors = FixmeApi(client, server.url("/")).downloadRelations(area, 500)
+
+        assertEquals(listOf(OsmElement.Type.RELATION to 3L), errors.map { it.elementType to it.elementId })
     }
 
     @Test
