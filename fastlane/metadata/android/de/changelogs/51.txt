@@ -1,0 +1,5 @@
+* Neues Design mit den Ebenen über der Karte
+* Osmose funktioniert wieder, und Probleme können als behoben markiert werden
+* Neue Ebene für Elemente mit einem fixme-Tag
+* Behebt die Schaltfläche für Einstellungen ab Android 15
+* Viele Fehlerbehebungen und eine neue Kartenbibliothek

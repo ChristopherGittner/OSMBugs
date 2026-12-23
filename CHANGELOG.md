@@ -1,5 +1,47 @@
 CHANGELOG
 =========
+V 2-0-0
+
+New
+
+- New design that follows the light or dark theme of the device
+- The layers are now visible above the map and can be switched on and off there. Switching a layer on loads its errors. See GitHub issue #30
+- New layer for elements with a fixme tag. See GitHub issue #44
+- Osmose issues can be marked as fixed or as false positive. See GitHub issue #24
+- Errors that are close to each other are grouped. If several are in the same place, a list lets you choose one
+- The button of a layer shows 0 if nothing was found and a warning sign if loading has failed
+- Elements can be opened in the web editor
+- A long press on the map adds a note at that place
+- The location permission is only requested when you use the location button
+- New map styles: CyclOSM and Humanitarian. OpenSeaMap is now shown on top of the standard map
+- You can log out of OpenStreetMap
+
+Fixed
+
+- Osmose errors are shown again. See GitHub issue #46
+- The settings can be opened on devices with Android 15 and above. See GitHub issue #42
+- The limit for the number of notes had no effect
+- The Osmose level "Normal or Higher" did not include the high level
+- Keepright errors of the type "missing tags" were never loaded
+- Osmose issues of new types were left out
+- A single note without comments, or an error that a server sent twice, made the whole layer fail
+- A failed login was reported as successful
+- A note disappeared from the map when a change to it failed
+- An empty limit crashed the app
+
+Changed
+
+- Replaced Osmdroid, which is no longer maintained, with MapLibre. See GitHub issue #43
+- Updated all libraries and removed those that are no longer needed
+- Requires Android 7.0 or above
+- Removed the map styles Public Transport, Base NL, Road NL and Fiets NL, and the lifetime override for map tiles
+
+
+V 1-4-3
+
+- Library updates
+
+
 V 1-4-2
 
 - Bugfix: Sharing of Locations not working on some devices

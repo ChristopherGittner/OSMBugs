@@ -1,0 +1,5 @@
+* New design with the layers above the map
+* Osmose works again, and its issues can be marked as fixed
+* New layer for elements with a fixme tag
+* Fixes the settings button on Android 15 and above
+* Many bug fixes and a new map library
